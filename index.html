@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vibramente · Programa One to One — José Izquierdo</title>
+<meta name="description" content="Programa personalizado 1:1 de IA para José Izquierdo. 4 semanas, 16 horas en vivo. De 14 años en maquinaria industrial a operador de IA agéntica." />
+<meta property="og:title" content="Vibramente · Programa One to One — José Izquierdo" />
+<meta property="og:description" content="De veterano de maquinaria a orquestador de IA en 4 semanas. Tu propio sistema de inteligencia comercial industrial." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0A0A0B" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-deep:        #0A0A0B;
+  --bg-soft:        #111114;
+  --bg-card:        #16161A;
+  --bg-card-hover:  #1C1C22;
+  --line:           #26262E;
+  --line-strong:    #3A3A45;
+  --ink:            #F4F2EC;
+  --ink-soft:       #C8C5BC;
+  --ink-mute:       #807D74;
+  --accent:         #E8C547;
+  --accent-glow:    #FFD95A;
+  --plasma:         #7C5CFF;
+  --plasma-soft:    #A78BFF;
+  --signal:         #00E0A4;
+  --warn:           #FF6B5A;
+  --display: 'Fraunces', 'Times New Roman', serif;
+  --body:    'Inter Tight', system-ui, sans-serif;
+  --mono:    'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  background: rgba(10,10,11,0.7); border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1320px; margin: 0 auto; padding: 18px 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--display); font-weight: 600; font-size: 20px;
+  letter-spacing: -0.02em; text-decoration: none; color: var(--ink);
+}
+.nav-brand-mark {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--accent); position: relative; flex-shrink: 0;
+}
+.nav-brand-mark::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--bg-deep); }
+.nav-brand-mark::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: var(--accent); }
+.nav-brand small {
+  display: block; font-family: var(--mono); font-size: 10px; color: var(--ink-mute);
+  letter-spacing: 0.2em; text-transform: uppercase; margin-top: 1px; font-weight: 400;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  background: var(--accent); color: var(--bg-deep); padding: 10px 20px;
+  border-radius: 999px; font-weight: 600; font-size: 13px; text-decoration: none; transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--accent-glow); transform: translateY(-1px); }
+@media (max-width: 880px) { .nav-links { display: none; } }
+
+/* HERO */
+.hero {
+  position: relative; min-height: 100vh; padding: 140px 32px 80px;
+  display: flex; align-items: center; overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg::before, .hero-bg::after {
+  content: ''; position: absolute; border-radius: 50%; filter: blur(120px);
+  opacity: 0.4; animation: float 20s ease-in-out infinite;
+}
+.hero-bg::before { width: 500px; height: 500px; background: var(--plasma); top: -100px; right: -100px; }
+.hero-bg::after { width: 400px; height: 400px; background: var(--accent); bottom: -100px; left: -50px; animation-delay: -10s; opacity: 0.25; }
+@keyframes float { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(40px,-30px); } }
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 30%, transparent 80%);
+  opacity: 0.5;
+}
+.hero-inner {
+  position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: center;
+}
+@media (max-width: 1024px) { .hero-inner { grid-template-columns: 1fr; gap: 60px; } }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--accent); padding: 8px 14px; border: 1px solid var(--line-strong);
+  border-radius: 999px; background: rgba(232,197,71,0.04); margin-bottom: 32px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+h1.hero-title {
+  font-family: var(--display); font-weight: 400; font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.98; letter-spacing: -0.04em; color: var(--ink); margin-bottom: 32px;
+}
+h1.hero-title em { font-style: italic; font-weight: 300; color: var(--accent); }
+h1.hero-title .strike { position: relative; color: var(--ink-mute); font-style: normal; font-weight: 400; }
+h1.hero-title .strike::after {
+  content: ''; position: absolute; left: -2%; right: -2%; top: 52%;
+  height: 3px; background: var(--warn); transform: rotate(-2deg);
+}
+.hero-sub { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.55; color: var(--ink-soft); max-width: 580px; margin-bottom: 40px; }
+.hero-cta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px;
+  border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.2,0.8,0.2,1); cursor: pointer; border: none; font-family: var(--body);
+}
+.btn-primary { background: var(--accent); color: var(--bg-deep); }
+.btn-primary:hover { background: var(--accent-glow); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,197,71,0.3); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+.btn-ghost:hover { background: var(--bg-card); border-color: var(--ink-mute); }
+.btn-arrow { font-size: 18px; line-height: 1; transition: transform 0.25s; }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  border-top: 1px solid var(--line); padding-top: 32px; max-width: 720px;
+}
+@media (max-width: 640px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
+.hero-stat-num { font-family: var(--display); font-size: 32px; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); line-height: 1; margin-bottom: 6px; }
+.hero-stat-num em { font-style: italic; color: var(--accent); font-weight: 300; }
+.hero-stat-label { font-family: var(--mono); font-size: 10px; color: var(--ink-mute); letter-spacing: 0.15em; text-transform: uppercase; }
+
+/* PRICE CARD */
+.price-card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: 24px;
+  padding: 40px; position: relative; overflow: hidden;
+}
+.price-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--plasma)); }
+.price-card-tag { font-family: var(--mono); font-size: 10px; color: var(--ink-mute); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 20px; }
+.price-card-title { font-family: var(--display); font-size: 24px; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 24px; }
+.price-amount { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.price-currency { font-family: var(--mono); font-size: 18px; color: var(--ink-soft); font-weight: 500; }
+.price-number { font-family: var(--display); font-size: 72px; font-weight: 400; letter-spacing: -0.04em; color: var(--accent); line-height: 1; }
+.price-per { font-size: 13px; color: var(--ink-mute); margin-bottom: 28px; font-family: var(--mono); }
+.price-features { list-style: none; border-top: 1px solid var(--line); padding-top: 24px; }
+.price-features li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--ink-soft); padding: 8px 0; line-height: 1.5; }
+.price-features li::before { content: '→'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+/* SECTIONS */
+section { padding: 120px 32px; position: relative; }
+.section-inner { max-width: 1320px; margin: 0 auto; }
+.section-eyebrow {
+  font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+}
+.section-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+.section-eyebrow.center { justify-content: center; display: inline-flex; }
+.section-title {
+  font-family: var(--display); font-size: clamp(36px,5vw,64px); font-weight: 400;
+  line-height: 1.0; letter-spacing: -0.035em; margin-bottom: 24px; max-width: 900px;
+}
+.section-title em { font-style: italic; color: var(--accent); font-weight: 300; }
+.section-lede { font-size: 19px; line-height: 1.55; color: var(--ink-soft); max-width: 720px; margin-bottom: 64px; }
+
+/* TICKER */
+.ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-deep); overflow: hidden; padding: 28px 0; }
+.ticker-track { display: flex; gap: 60px; white-space: nowrap; animation: ticker 50s linear infinite; width: max-content; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-item { font-family: var(--display); font-size: 28px; font-style: italic; font-weight: 300; color: var(--ink-mute); letter-spacing: -0.02em; display: flex; align-items: center; gap: 60px; }
+.ticker-item::after { content: '◆'; font-size: 12px; color: var(--accent); font-style: normal; }
+
+/* MANIFESTO */
+.manifesto { border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-deep) 100%); }
+.manifesto-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+@media (max-width: 720px) { .manifesto-grid { grid-template-columns: 1fr; } }
+.manifesto-cell { padding: 40px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background 0.3s; }
+.manifesto-cell:hover { background: var(--bg-card); }
+.manifesto-cell-num { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.2em; margin-bottom: 16px; }
+.manifesto-cell-title { font-family: var(--display); font-size: 24px; font-weight: 500; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.2; }
+.manifesto-cell-title.is-no { color: var(--warn); }
+.manifesto-cell-title.is-yes { color: var(--accent); }
+.manifesto-cell p { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+
+/* COMPRESSION */
+.compression { text-align: center; }
+.compression-graphic {
+  margin: 64px auto; max-width: 1100px; display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 32px; align-items: stretch; text-align: left;
+}
+@media (max-width: 880px) { .compression-graphic { grid-template-columns: 1fr; } }
+.comp-block { background: var(--bg-card); border: 1px solid var(--line); border-radius: 20px; padding: 36px 28px; position: relative; overflow: hidden; }
+.comp-block.is-old { opacity: 0.7; }
+.comp-block.is-new { border-color: var(--accent); background: linear-gradient(180deg, rgba(232,197,71,0.08), var(--bg-card)); }
+.comp-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 16px; }
+.comp-block.is-new .comp-tag { color: var(--accent); }
+.comp-time { font-family: var(--display); font-size: 56px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; }
+.comp-block.is-old .comp-time { color: var(--ink-soft); }
+.comp-block.is-new .comp-time { color: var(--accent); }
+.comp-time em { font-style: italic; font-weight: 300; }
+.comp-detail { font-size: 15px; color: var(--ink-soft); margin-bottom: 28px; line-height: 1.5; }
+.comp-list { list-style: none; border-top: 1px solid var(--line); padding-top: 20px; }
+.comp-list li { font-size: 13px; padding: 6px 0; color: var(--ink-soft); display: flex; gap: 10px; }
+.comp-list li::before { content: '·'; color: var(--accent); }
+.compression-arrow { font-family: var(--display); font-size: 80px; color: var(--accent); align-self: center; text-align: center; line-height: 1; }
+
+/* INSTRUCTOR */
+.instructor { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.instructor-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+@media (max-width: 1024px) { .instructor-layout { grid-template-columns: 1fr; } }
+.instructor-portrait { background: var(--bg-card); border: 1px solid var(--line); border-radius: 24px; padding: 36px; position: sticky; top: 100px; }
+.portrait-frame {
+  aspect-ratio: 4/5;
+  background: radial-gradient(circle at 30% 30%, var(--plasma) 0%, transparent 50%), radial-gradient(circle at 70% 70%, var(--accent) 0%, transparent 50%), var(--bg-deep);
+  border-radius: 16px; margin-bottom: 28px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.portrait-frame::before { content: 'FS'; font-family: var(--display); font-size: 140px; font-weight: 300; font-style: italic; color: var(--bg-deep); line-height: 1; text-shadow: 4px 4px 0 var(--accent); z-index: 1; }
+.portrait-frame::after { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(0,0,0,0.05) 3px, rgba(0,0,0,0.05) 4px); }
+.portrait-name { font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 4px; }
+.portrait-role { font-size: 13px; color: var(--ink-soft); margin-bottom: 20px; line-height: 1.5; }
+.portrait-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.portrait-tag { font-family: var(--mono); font-size: 10px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-soft); letter-spacing: 0.05em; }
+.instructor-bio h3 { font-family: var(--display); font-size: clamp(28px,3vw,38px); font-weight: 400; letter-spacing: -0.02em; margin-bottom: 24px; line-height: 1.15; }
+.instructor-bio h3 em { font-style: italic; color: var(--accent); font-weight: 300; }
+.instructor-bio > p { font-size: 17px; line-height: 1.65; color: var(--ink-soft); margin-bottom: 24px; }
+.instructor-bio strong { color: var(--accent); font-weight: 500; }
+.creds-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+@media (max-width: 600px) { .creds-grid { grid-template-columns: 1fr; } }
+.cred { background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; transition: all 0.25s; }
+.cred:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cred-icon { font-size: 22px; margin-bottom: 10px; }
+.cred-num { font-family: var(--display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+.cred-num em { font-style: italic; font-weight: 300; }
+.cred-label { font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
+
+/* MODULES */
+.module-row { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 48px 0; border-top: 1px solid var(--line); align-items: start; transition: background 0.3s; }
+.module-row:hover { background: rgba(232,197,71,0.02); }
+.module-row:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 768px) { .module-row { grid-template-columns: 1fr; gap: 16px; } }
+.module-week-num { font-family: var(--display); font-size: 72px; font-weight: 300; font-style: italic; line-height: 1; letter-spacing: -0.04em; color: var(--accent); margin-bottom: 8px; }
+.module-week-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mute); }
+.module-content h4 { font-family: var(--display); font-size: clamp(24px,2.5vw,32px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 16px; }
+.module-content > p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; margin-bottom: 24px; max-width: 720px; }
+.session-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+@media (max-width: 720px) { .session-pair { grid-template-columns: 1fr; } }
+.session-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+.session-card-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.session-card-title { font-weight: 600; font-size: 16px; margin-bottom: 12px; color: var(--ink); }
+.session-card ul { list-style: none; padding: 0; }
+.session-card li { font-size: 13px; line-height: 1.5; padding: 4px 0; color: var(--ink-soft); display: flex; gap: 8px; }
+.session-card li::before { content: '·'; color: var(--accent); font-weight: 700; }
+.module-deliverable { background: var(--bg-deep); border: 1px solid var(--accent); border-radius: 12px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; }
+.deliverable-icon { flex-shrink: 0; width: 28px; height: 28px; background: var(--accent); color: var(--bg-deep); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.deliverable-text { font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+.deliverable-text strong { color: var(--ink); font-weight: 500; display: block; margin-bottom: 2px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-family: var(--mono); }
+
+/* JARVIS */
+.jarvis { background: var(--bg-soft); border-top: 1px solid var(--line); }
+.jarvis-hero { text-align: center; margin-bottom: 64px; }
+.jarvis-hero h2 { font-family: var(--display); font-size: clamp(40px,6vw,72px); font-weight: 400; line-height: 1.0; letter-spacing: -0.04em; margin-bottom: 24px; }
+.jarvis-hero h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+.jarvis-hero p { font-size: 18px; color: var(--ink-soft); max-width: 720px; margin: 0 auto; line-height: 1.55; }
+.jarvis-layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 880px) { .jarvis-layers { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .jarvis-layers { grid-template-columns: 1fr; } }
+.jarvis-layer { background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; transition: all 0.25s; position: relative; }
+.jarvis-layer:hover { border-color: var(--accent); transform: translateY(-3px); }
+.jarvis-layer-num { position: absolute; top: 20px; right: 20px; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.15em; }
+.jarvis-layer-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(232,197,71,0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 18px; }
+.jarvis-layer h5 { font-family: var(--display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 10px; line-height: 1.2; }
+.jarvis-layer p { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+
+/* STACK */
+.stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: 48px; }
+@media (max-width: 880px) { .stack-grid { grid-template-columns: repeat(2, 1fr); } }
+.stack-cell { padding: 28px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background 0.3s; }
+.stack-cell:hover { background: var(--bg-card); }
+.stack-cell-cat { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.stack-cell-tools { font-family: var(--display); font-size: 18px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+
+/* IMPACT */
+.impact-chart-container { max-width: 1000px; margin: 48px auto 0; background: var(--bg-card); border: 1px solid var(--line); border-radius: 24px; padding: 40px; }
+.impact-bars { display: flex; flex-direction: column; gap: 28px; }
+.impact-bar-row { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; }
+@media (max-width: 720px) { .impact-bar-row { grid-template-columns: 1fr; gap: 8px; } }
+.impact-bar-label { font-size: 14px; color: var(--ink-soft); line-height: 1.4; }
+.impact-bar-track { background: var(--bg-deep); border: 1px solid var(--line); border-radius: 999px; height: 36px; position: relative; overflow: hidden; }
+.impact-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-glow)); border-radius: 999px; display: flex; align-items: center; justify-content: flex-end; padding-right: 16px; font-family: var(--display); font-weight: 600; font-size: 16px; color: var(--bg-deep); letter-spacing: -0.01em; width: 0; transition: width 1.5s cubic-bezier(0.2,0.8,0.2,1); }
+
+/* TESTIMONIALS */
+.testimonials { background: var(--bg-deep); border-top: 1px solid var(--line); }
+.testimonial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+@media (max-width: 768px) { .testimonial-grid { grid-template-columns: 1fr; } }
+.testimonial-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 24px; padding: 40px; position: relative; }
+.testimonial-quote-mark { font-family: var(--display); font-size: 80px; line-height: 1; color: var(--accent); font-style: italic; font-weight: 300; position: absolute; top: 20px; left: 32px; opacity: 0.3; }
+.testimonial-text { font-family: var(--display); font-size: 19px; font-style: italic; font-weight: 400; line-height: 1.5; color: var(--ink); margin: 32px 0 24px; position: relative; z-index: 1; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+.testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-deep); border: 1px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 600; font-size: 16px; }
+.testimonial-author-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.testimonial-author-role { font-size: 12px; color: var(--ink-mute); font-family: var(--mono); letter-spacing: 0.05em; }
+
+/* FAQ */
+.faq-item { border-top: 1px solid var(--line); padding: 24px 0; cursor: pointer; }
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-question { display: flex; justify-content: space-between; align-items: center; gap: 24px; font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
+.faq-toggle { font-family: var(--display); font-style: italic; color: var(--accent); font-size: 24px; font-weight: 300; flex-shrink: 0; transition: transform 0.3s; }
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, margin 0.4s ease; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+.faq-item.open .faq-answer { max-height: 300px; margin-top: 16px; }
+
+/* FINAL CTA */
+.final { background: var(--bg-deep); text-align: center; padding: 160px 32px; border-top: 1px solid var(--line); position: relative; overflow: hidden; }
+.final::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(232,197,71,0.08) 0%, transparent 60%); }
+.final-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+.final h2 { font-family: var(--display); font-size: clamp(40px,6vw,72px); font-weight: 400; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 32px; }
+.final h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+.final p { font-size: 18px; color: var(--ink-soft); max-width: 640px; margin: 0 auto 48px; line-height: 1.55; }
+.final-meta { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.15em; text-transform: uppercase; }
+.final-meta span strong { color: var(--ink); font-weight: 500; }
+
+/* FOOTER */
+footer { background: var(--bg-deep); border-top: 1px solid var(--line); padding: 60px 32px 40px; }
+.footer-inner { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+@media (max-width: 720px) { .footer-inner { grid-template-columns: 1fr; } }
+.footer-brand h6 { font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 12px; }
+.footer-brand p { color: var(--ink-soft); font-size: 14px; line-height: 1.6; max-width: 360px; }
+.footer-col h6 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; font-weight: 500; }
+.footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 14px; padding: 4px 0; transition: color 0.2s; }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom { max-width: 1320px; margin: 60px auto 0; padding-top: 32px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.1em; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <div class="nav-brand-mark"></div>
+      <div>Vibramente <small>Programa One to One · 2026</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#programa">Programa</a></li>
+      <li><a href="#felipe">Felipe</a></li>
+      <li><a href="#modulos">Módulos</a></li>
+      <li><a href="#jarvis">Jarvis</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="https://wa.me/593999793094?text=Hola%20Felipe%2C%20quiero%20iniciar%20mi%20programa%20One%20to%20One%20de%20Vibramente" class="nav-cta" target="_blank">Comenzar →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"><div class="hero-grid-bg"></div></div>
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow">Edición One to One · José Izquierdo · 2026</span>
+      <h1 class="hero-title">
+        De 14 años en maquinaria<br/>
+        a <em>orquestador</em><br/>
+        de IA en <em>4&nbsp;semanas.</em>
+      </h1>
+      <p class="hero-sub">
+        Tu experiencia en ventas industriales de construcción es el activo más valioso. Este programa lo potencia con IA agéntica: inteligencia de mercado en tiempo real, propuestas en minutos, clasificación automática de clientes y un sistema de importaciones que trabaja mientras duermes.
+      </p>
+      <div class="hero-cta-row">
+        <a href="https://wa.me/593999793094?text=Hola%20Felipe%2C%20listo%20para%20comenzar%20mi%20programa%20One%20to%20One" class="btn btn-primary" target="_blank">
+          Iniciar el programa <span class="btn-arrow">→</span>
+        </a>
+        <a href="#modulos" class="btn btn-ghost">Ver los módulos</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num"><em>4</em></div>
+          <div class="hero-stat-label">Semanas</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><em>16</em></div>
+          <div class="hero-stat-label">Horas vivo</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><em>1</em></div>
+          <div class="hero-stat-label">Participante</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">10<em>x</em></div>
+          <div class="hero-stat-label">Productividad meta</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-card">
+      <div class="price-card-tag">Programa exclusivo · One to One · 2026</div>
+      <h3 class="price-card-title">AI Intensive — Edición Maquinaria Industrial</h3>
+      <div class="price-amount">
+        <span class="price-currency">USD</span>
+        <span class="price-number">1,200</span>
+      </div>
+      <div class="price-per">/ programa completo · atención 100% personalizada</div>
+      <ul class="price-features">
+        <li>16 horas en vivo · sesiones 1:1 con Felipe</li>
+        <li>Módulos adaptados a maquinaria de construcción</li>
+        <li>Tu Jarvis industrial funcionando al final</li>
+        <li>Automatizaciones reales para tu sector</li>
+        <li>Biblioteca de prompts especializados en B2B industrial</li>
+        <li>Hoja de ruta personal +10x productividad a 90 días</li>
+        <li>1 mes de soporte post-programa incluido</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">14 años en maquinaria de construcción</span>
+    <span class="ticker-item">Sector público & privado</span>
+    <span class="ticker-item">Inteligencia de importaciones con IA</span>
+    <span class="ticker-item">Clasificación automática de clientes</span>
+    <span class="ticker-item">Research de mercado de repuestos</span>
+    <span class="ticker-item">Marketing industrial con IA</span>
+    <span class="ticker-item">Propuestas técnicas en minutos</span>
+    <span class="ticker-item">Licitaciones & SERCOP automatizados</span>
+    <span class="ticker-item">14 años en maquinaria de construcción</span>
+    <span class="ticker-item">Sector público & privado</span>
+    <span class="ticker-item">Inteligencia de importaciones con IA</span>
+    <span class="ticker-item">Clasificación automática de clientes</span>
+    <span class="ticker-item">Research de mercado de repuestos</span>
+    <span class="ticker-item">Marketing industrial con IA</span>
+    <span class="ticker-item">Propuestas técnicas en minutos</span>
+    <span class="ticker-item">Licitaciones & SERCOP automatizados</span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="programa">
+  <div class="section-inner">
+    <div class="section-eyebrow">Manifiesto</div>
+    <h2 class="section-title">No es un curso genérico de IA.<br/>Es <em>inteligencia artificial aplicada</em><br/>al negocio de la maquinaria.</h2>
+    <p class="section-lede">
+      Con 14 años en ventas de maquinaria de construcción, ya sabes más del sector que cualquier software genérico. El problema es que ese conocimiento está atrapado en tu cabeza y en hojas de cálculo. Este programa lo libera: convierte tu experiencia en sistemas que trabajan 24/7.
+    </p>
+    <div class="manifesto-grid">
+      <div class="manifesto-cell">
+        <div class="manifesto-cell-num">01 · NO ES</div>
+        <h3 class="manifesto-cell-title is-no">Un curso de IA para principiantes</h3>
+        <p>No vas a ver tutoriales de ChatGPT básico. Vas a conectar IA directamente con tu proceso de ventas, tus clientes reales y tus datos de importaciones.</p>
+      </div>
+      <div class="manifesto-cell">
+        <div class="manifesto-cell-num">01 · SÍ ES</div>
+        <h3 class="manifesto-cell-title is-yes">IA aplicada a maquinaria desde el día uno</h3>
+        <p>Primera sesión: IA analizando licitaciones del SERCOP en tu nombre. No hay teoría sin aplicación. Tu industria, tus casos, tus clientes.</p>
+      </div>
+      <div class="manifesto-cell">
+        <div class="manifesto-cell-num">02 · NO ES</div>
+        <h3 class="manifesto-cell-title is-no">Programar o saber de tecnología</h3>
+        <p>Cero código. Diseñado para un vendedor de alto rendimiento que quiere resultados, no para un ingeniero. Si sabes usar WhatsApp, puedes hacer esto.</p>
+      </div>
+      <div class="manifesto-cell">
+        <div class="manifesto-cell-num">02 · SÍ ES</div>
+        <h3 class="manifesto-cell-title is-yes">Sistemas que amplifican tu experiencia</h3>
+        <p>Tus 14 años de conocimiento del mercado + IA = ventaja competitiva imposible de replicar. No reemplazamos tu expertise, lo multiplicamos por 10.</p>
+      </div>
+      <div class="manifesto-cell">
+        <div class="manifesto-cell-num">03 · NO ES</div>
+        <h3 class="manifesto-cell-title is-no">Software que tienes que aprender a usar</h3>
+        <p>No hay suscripciones de $500/mes ni plataformas complicadas. Las herramientas que vamos a usar son accesibles, baratas y permanecen contigo.</p>
+      </div>
+      <div class="manifesto-cell">
+        <div class="manifesto-cell-num">03 · SÍ ES</div>
+        <h3 class="manifesto-cell-title is-yes">Tu propio sistema de inteligencia industrial</h3>
+        <p>Al terminar, tienes un asistente que sabe de maquinaria de construcción, conoce tu mercado, califica tus leads y genera propuestas técnicas en tu nombre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPRESSION -->
+<section class="compression">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:24px;">
+      <span class="section-eyebrow center">Por qué One to One</span>
+    </div>
+    <h2 class="section-title" style="margin:0 auto 24px;text-align:center;">Lo que un curso grupal <em>nunca</em> puede darte.<br/>Lo que un programa 1:1 <em>garantiza.</em></h2>
+    <p class="section-lede" style="margin:0 auto 24px;text-align:center;">Un curso genérico te enseña a usar Claude para escribir emails. Este programa te enseña a usar Claude para ganar licitaciones en el sector público ecuatoriano de maquinaria de construcción. La diferencia es todo.</p>
+    <div class="compression-graphic">
+      <div class="comp-block is-old">
+        <div class="comp-tag">Curso grupal genérico</div>
+        <div class="comp-time">20<em> personas</em></div>
+        <div class="comp-detail">Mismo contenido para todos: un contador, un marketer, un abogado. Ningún caso aplica directamente a tu negocio de maquinaria.</div>
+        <ul class="comp-list">
+          <li>Ejemplos genéricos desconectados de tu sector</li>
+          <li>Ritmo del grupo, no el tuyo</li>
+          <li>Sin atención individual ni seguimiento</li>
+          <li>Entregables que no aplican a B2B industrial</li>
+          <li>Aprendes herramientas, no sistemas</li>
+        </ul>
+      </div>
+      <div class="compression-arrow">→</div>
+      <div class="comp-block is-new">
+        <div class="comp-tag">Programa One to One · José Izquierdo</div>
+        <div class="comp-time">100%<em> tú</em></div>
+        <div class="comp-detail">Cada sesión usa tus clientes reales, tus proveedores, tus licitaciones pendientes y tu proceso comercial actual como campo de entrenamiento.</div>
+        <ul class="comp-list">
+          <li>Casos reales de maquinaria de construcción Ecuador</li>
+          <li>Ritmo y profundidad adaptados a ti</li>
+          <li>Felipe disponible durante y entre sesiones</li>
+          <li>Sistema de inteligencia industrial que se queda contigo</li>
+          <li>Aprendes sistemas, no herramientas aisladas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="instructor" id="felipe">
+  <div class="section-inner">
+    <div class="instructor-layout">
+      <div class="instructor-portrait">
+        <div class="portrait-frame"></div>
+        <div class="portrait-name">Ing. Felipe Salgado Ramos</div>
+        <div class="portrait-role">CEO & Fundador · Vibramente. Arquitecto de IA agéntica, estratega comercial, 8+ años en blockchain e IA aplicada.</div>
+        <div class="portrait-tags">
+          <span class="portrait-tag">Agentic AI</span>
+          <span class="portrait-tag">Blockchain × 8 años</span>
+          <span class="portrait-tag">B2B Estrategia</span>
+          <span class="portrait-tag">UNICEF Chile</span>
+          <span class="portrait-tag">ETHDenver Mentor</span>
+          <span class="portrait-tag">Silicon Valley</span>
+        </div>
+      </div>
+      <div class="instructor-bio">
+        <div class="section-eyebrow">Tu instructor</div>
+        <h3>No aprenderás IA de alguien que da charlas.<br/>Aprenderás de alguien que <em>implementa sistemas agénticos</em> con clientes reales en Ecuador y el mundo.</h3>
+        <p>Felipe ha construido sistemas de IA agéntica para empresas de todos los sectores en Ecuador, incluyendo el sector automotriz e industrial. Ha asesorado a <strong>UNICEF Chile</strong> en automatización de fundraising global, entrenado hackers en <strong>ETHDenver</strong> (el mayor hackathon de Ethereum del mundo), y es finalista del <strong>Startup World Cup Silicon Valley 2023</strong>.</p>
+        <p>Lo que distingue su metodología: <strong>combina la profundidad técnica con el lenguaje del vendedor</strong>. No vas a escuchar a alguien explicarte qué es un "transformer". Vas a ver cómo un agente de IA analiza una licitación del SERCOP y te dice si vale la pena presentarse. Eso es lo que importa.</p>
+        <div class="creds-grid">
+          <div class="cred"><div class="cred-icon">🌍</div><div class="cred-num">UNICEF</div><div class="cred-label">Asesor de fundraising global con IA & blockchain · 2025+</div></div>
+          <div class="cred"><div class="cred-icon">🔷</div><div class="cred-num"><em>×2</em></div><div class="cred-label">Mentor en ETHDenver, mayor hackathon Ethereum · 2023 & 2025</div></div>
+          <div class="cred"><div class="cred-icon">🏅</div><div class="cred-num">SF</div><div class="cred-label">Finalista Startup World Cup · Silicon Valley 2023</div></div>
+          <div class="cred"><div class="cred-icon">⚙️</div><div class="cred-num"><em>+20</em></div><div class="cred-label">Proyectos de IA agéntica en producción · Ecuador & LATAM</div></div>
+          <div class="cred"><div class="cred-icon">🎬</div><div class="cred-num">DERBEZ</div><div class="cred-label">Asesor tecnológico de Eugenio Derbez · 2019–2021</div></div>
+          <div class="cred"><div class="cred-icon">🚀</div><div class="cred-num">EC</div><div class="cred-label">Fundador primera escuela IA/Blockchain de Ecuador</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modulos">
+  <div class="section-inner">
+    <div class="section-eyebrow">Programa modular</div>
+    <h2 class="section-title">Cuatro semanas. Ocho sesiones.<br/><em>Tu negocio de maquinaria</em> como campo de entrenamiento.</h2>
+    <p class="section-lede">Cada módulo entrega un sistema concreto que empieza a trabajar para ti desde el mismo día que lo construyes. Sin filler, sin teoría desconectada de tu sector.</p>
+
+    <div class="modules-timeline">
+
+      <!-- SEMANA 1 -->
+      <div class="module-row">
+        <div>
+          <div class="module-week-num"><em>01</em></div>
+          <div class="module-week-label">Semana uno · 4 hrs</div>
+        </div>
+        <div class="module-content">
+          <h4>Fundamentos + Setup del Vendedor Industrial Inteligente</h4>
+          <p>Dejamos claro cómo funciona la IA moderna sin tecnicismos y montamos tu entorno de trabajo profesional desde cero. Al cerrar la semana tienes tres asistentes especializados, conectados a tu información real de maquinaria.</p>
+          <div class="session-pair">
+            <div class="session-card">
+              <div class="session-card-tag">Sesión 1.1</div>
+              <div class="session-card-title">IA moderna aplicada a ventas B2B industriales</div>
+              <ul>
+                <li>Cómo funciona realmente la IA (sin tecnicismos)</li>
+                <li>Claude vs ChatGPT vs Gemini — cuál usar y cuándo</li>
+                <li>IA generativa vs agéntica vs automatización</li>
+                <li>Casos reales en sector maquinaria y construcción</li>
+                <li>Límites, riesgos y cómo evitar errores en ventas</li>
+              </ul>
+            </div>
+            <div class="session-card">
+              <div class="session-card-tag">Sesión 1.2</div>
+              <div class="session-card-title">Setup del workspace industrial</div>
+              <ul>
+                <li>Claude Projects: asistente de ventas de maquinaria</li>
+                <li>Cargar catálogos, fichas técnicas y lista de precios</li>
+                <li>Asistente de sector público (SERCOP, licitaciones)</li>
+                <li>Asistente de marketing y redes sociales industriales</li>
+                <li>Conectores: Gmail, Drive, WhatsApp Business</li>
+              </ul>
+            </div>
+          </div>
+          <div class="module-deliverable">
+            <div class="deliverable-icon">↓</div>
+            <div class="deliverable-text">
+              <strong>Entregable Semana 1</strong>
+              3 asistentes Claude configurados y funcionando: (1) Vendedor Industrial — conoce tu catálogo y responde cotizaciones, (2) Analista de Licitaciones Públicas, (3) Creador de Contenido para marketing de maquinaria.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 2 -->
+      <div class="module-row">
+        <div>
+          <div class="module-week-num"><em>02</em></div>
+          <div class="module-week-label">Semana dos · 4 hrs</div>
+        </div>
+        <div class="module-content">
+          <h4>Inteligencia Comercial: Clientes, Licitaciones e Importaciones</h4>
+          <p>Las dos competencias que multiplican tus ventas en maquinaria: clasificar clientes con precisión quirúrgica y tener inteligencia de mercado de importaciones antes que la competencia.</p>
+          <div class="session-pair">
+            <div class="session-card">
+              <div class="session-card-tag">Sesión 2.1</div>
+              <div class="session-card-title">Clasificación de clientes y análisis de licitaciones</div>
+              <ul>
+                <li>Sistema de scoring de clientes (público vs privado)</li>
+                <li>Prompts para analizar licitaciones del SERCOP en segundos</li>
+                <li>Research de empresas constructoras y contratistas</li>
+                <li>Biblioteca de prompts para propuestas técnicas B2B</li>
+                <li>Follow-up inteligente según perfil del cliente</li>
+              </ul>
+            </div>
+            <div class="session-card">
+              <div class="session-card-tag">Sesión 2.2</div>
+              <div class="session-card-title">Research de importaciones y proveedores con IA</div>
+              <ul>
+                <li>Análisis de mercado de maquinaria de construcción global</li>
+                <li>Research de proveedores internacionales con IA</li>
+                <li>Comparativa de precios y márgenes de importación</li>
+                <li>Investigación de repuestos y servicios por marca/modelo</li>
+                <li>Alertas automáticas de cambios de precios y aranceles</li>
+              </ul>
+            </div>
+          </div>
+          <div class="module-deliverable">
+            <div class="deliverable-icon">↓</div>
+            <div class="deliverable-text">
+              <strong>Entregable Semana 2</strong>
+              Sistema de inteligencia comercial: scoring automatizado de clientes + agente que analiza licitaciones del SERCOP + base de datos de proveedores internacionales con precios en tiempo real.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 3 -->
+      <div class="module-row">
+        <div>
+          <div class="module-week-num"><em>03</em></div>
+          <div class="module-week-label">Semana tres · 4 hrs</div>
+        </div>
+        <div class="module-content">
+          <h4>Marketing Industrial + Automatización de Ventas</h4>
+          <p>Cómo usar IA para construir presencia digital en el sector maquinaria y automatizar el 70% del trabajo operativo de ventas: propuestas, seguimientos y reportes.</p>
+          <div class="session-pair">
+            <div class="session-card">
+              <div class="session-card-tag">Sesión 3.1</div>
+              <div class="session-card-title">Marketing digital industrial con IA</div>
+              <ul>
+                <li>Contenido técnico para LinkedIn e Instagram de maquinaria</li>
+                <li>Diseño de landing pages y catálogos digitales con IA</li>
+                <li>Estrategia de contenido para sector construcción</li>
+                <li>Generación de fichas técnicas y comparativas automáticas</li>
+                <li>Videos y presentaciones de producto con IA</li>
+              </ul>
+            </div>
+            <div class="session-card">
+              <div class="session-card-tag">Sesión 3.2</div>
+              <div class="session-card-title">Automatización del proceso de ventas</div>
+              <ul>
+                <li>n8n / Make: flujos automáticos de propuestas técnicas</li>
+                <li>Seguimiento automático de cotizaciones por vencer</li>
+                <li>Triaje inteligente de emails y solicitudes entrantes</li>
+                <li>Reportes semanales de pipeline generados automáticamente</li>
+                <li>Alertas de licitaciones nuevas en tu sector</li>
+              </ul>
+            </div>
+          </div>
+          <div class="module-deliverable">
+            <div class="deliverable-icon">↓</div>
+            <div class="deliverable-text">
+              <strong>Entregable Semana 3</strong>
+              2 automatizaciones activas: (1) generador de propuestas técnicas desde una ficha de maquinaria en segundos, (2) alerta automática de licitaciones SERCOP relevantes + activos de marketing industrial funcionando.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 4 -->
+      <div class="module-row">
+        <div>
+          <div class="module-week-num"><em>04</em></div>
+          <div class="module-week-label">Semana cuatro · 4 hrs</div>
+        </div>
+        <div class="module-content">
+          <h4>Jarvis Industrial — Tu Asistente de Inteligencia de Mercado</h4>
+          <p>La semana del cierre. Construimos en vivo tu sistema completo de inteligencia comercial de maquinaria: un Jarvis especializado que sabe de tu sector, tus clientes y tu mercado mejor que cualquier software del mercado.</p>
+          <div class="session-pair">
+            <div class="session-card">
+              <div class="session-card-tag">Sesión 4.1</div>
+              <div class="session-card-title">Build del Jarvis Industrial en vivo</div>
+              <ul>
+                <li>Capa de conocimiento: catálogos, precios, histórico de clientes</li>
+                <li>Capa de herramientas: web en tiempo real, SERCOP, emails</li>
+                <li>Capa de agentes: investigador de mercado, redactor de propuestas</li>
+                <li>Capa de automatización: alertas, reportes, seguimientos</li>
+                <li>Integración completa con tu flujo de trabajo actual</li>
+              </ul>
+            </div>
+            <div class="session-card">
+              <div class="session-card-tag">Sesión 4.2</div>
+              <div class="session-card-title">Demo final + Hoja de ruta 90 días</div>
+              <ul>
+                <li>Demo del Jarvis Industrial con casos reales</li>
+                <li>Medición de impacto: tiempo ahorrado y ventas impactadas</li>
+                <li>Hoja de ruta personal a 90 días para +10x productividad</li>
+                <li>Protocolo de mantenimiento y evolución del sistema</li>
+                <li>Certificación Vibramente · 1 mes de soporte incluido</li>
+              </ul>
+            </div>
+          </div>
+          <div class="module-deliverable">
+            <div class="deliverable-icon">★</div>
+            <div class="deliverable-text">
+              <strong>Entregable Final</strong>
+              Tu Jarvis Industrial funcionando en producción: analiza licitaciones, investiga importaciones, clasifica clientes, genera propuestas técnicas y monitorea el mercado de repuestos. Documentado, tuyo, listo para escalar.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- JARVIS ARCHITECTURE -->
+<section class="jarvis" id="jarvis">
+  <div class="section-inner">
+    <div class="jarvis-hero">
+      <div style="text-align:center;margin-bottom:24px;"><span class="section-eyebrow center">Proyecto final</span></div>
+      <h2>Tu propio <em>Jarvis Industrial</em><br/>en seis capas funcionales.</h2>
+      <p>No es un chatbot genérico. Es un sistema de inteligencia comercial especializado en maquinaria de construcción, que incorpora 14 años de tu conocimiento del sector más la capacidad de búsqueda, análisis y acción en tiempo real.</p>
+    </div>
+    <div class="jarvis-layers">
+      <div class="jarvis-layer">
+        <div class="jarvis-layer-num">CAPA 01</div>
+        <div class="jarvis-layer-icon">◇</div>
+        <h5>Identidad & Contexto</h5>
+        <p>Tu perfil como vendedor industrial, especialidades de maquinaria, sectores clave, estilo comercial y prioridades estratégicas del negocio.</p>
+      </div>
+      <div class="jarvis-layer">
+        <div class="jarvis-layer-num">CAPA 02</div>
+        <div class="jarvis-layer-icon">▤</div>
+        <h5>Conocimiento Industrial</h5>
+        <p>Catálogos de maquinaria de construcción, fichas técnicas, lista de precios, histórico de clientes, proveedores internacionales y datos de importaciones.</p>
+      </div>
+      <div class="jarvis-layer">
+        <div class="jarvis-layer-num">CAPA 03</div>
+        <div class="jarvis-layer-icon">⚙</div>
+        <h5>Herramientas Activas</h5>
+        <p>Búsqueda web en tiempo real, análisis de licitaciones SERCOP, lectura de correos, análisis de documentos técnicos y generación de propuestas.</p>
+      </div>
+      <div class="jarvis-layer">
+        <div class="jarvis-layer-num">CAPA 04</div>
+        <div class="jarvis-layer-icon">⌬</div>
+        <h5>Agentes Especializados</h5>
+        <p>Agente de investigación de mercado de repuestos, redactor de propuestas técnicas, clasificador de leads y analista de licitaciones públicas.</p>
+      </div>
+      <div class="jarvis-layer">
+        <div class="jarvis-layer-num">CAPA 05</div>
+        <div class="jarvis-layer-icon">↻</div>
+        <h5>Automatizaciones</h5>
+        <p>Alertas diarias de licitaciones relevantes, seguimiento automático de cotizaciones, reportes semanales de pipeline y monitoreo de precios de importación.</p>
+      </div>
+      <div class="jarvis-layer">
+        <div class="jarvis-layer-num">CAPA 06</div>
+        <div class="jarvis-layer-icon">⊘</div>
+        <h5>Gobernanza & Control</h5>
+        <p>Límites claros de acción autónoma, protocolos de escalación, registro de decisiones y protocolo de actualización de conocimiento del sistema.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section style="border-top: 1px solid var(--line);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Stack tecnológico</div>
+    <h2 class="section-title">Herramientas reales.<br/><em>Cero programación.</em> Resultados desde el día uno.</h2>
+    <div class="stack-grid">
+      <div class="stack-cell"><div class="stack-cell-cat">Modelos IA</div><div class="stack-cell-tools">Claude · ChatGPT · Gemini · Perplexity</div></div>
+      <div class="stack-cell"><div class="stack-cell-cat">Automatización</div><div class="stack-cell-tools">n8n · Make · Zapier · Webhooks</div></div>
+      <div class="stack-cell"><div class="stack-cell-cat">Investigación</div><div class="stack-cell-tools">Perplexity Deep Research · Claude Research · Brave</div></div>
+      <div class="stack-cell"><div class="stack-cell-cat">Productividad</div><div class="stack-cell-tools">Claude Projects · Custom GPTs · Notion AI</div></div>
+      <div class="stack-cell"><div class="stack-cell-cat">Marketing</div><div class="stack-cell-tools">Diseño web IA · Canva AI · Contenido técnico</div></div>
+      <div class="stack-cell"><div class="stack-cell-cat">Protocolos</div><div class="stack-cell-tools">MCP · APIs REST · OAuth · OpenAPI</div></div>
+      <div class="stack-cell"><div class="stack-cell-cat">Sector Público</div><div class="stack-cell-tools">SERCOP · Licitaciones · Contratos del Estado</div></div>
+      <div class="stack-cell"><div class="stack-cell-cat">Conocimiento</div><div class="stack-cell-tools">RAG · Vectorización · Skills personalizados</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section style="background: var(--bg-soft); border-top: 1px solid var(--line);">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:24px;"><span class="section-eyebrow center">Impacto medible</span></div>
+    <h2 class="section-title" style="margin:0 auto 24px;text-align:center;">Lo que cambia a 90 días<br/>del programa.</h2>
+    <p class="section-lede" style="margin:0 auto;text-align:center;">Benchmarks observados en perfiles similares de ventas industriales B2B. El resultado depende del compromiso con el sistema.</p>
+    <div class="impact-chart-container">
+      <div class="impact-bars">
+        <div class="impact-bar-row">
+          <div class="impact-bar-label">Tiempo generando propuestas técnicas</div>
+          <div class="impact-bar-track"><div class="impact-bar-fill" data-width="75">−75%</div></div>
+        </div>
+        <div class="impact-bar-row">
+          <div class="impact-bar-label">Velocidad de research de licitaciones SERCOP</div>
+          <div class="impact-bar-track"><div class="impact-bar-fill" data-width="80">10×</div></div>
+        </div>
+        <div class="impact-bar-row">
+          <div class="impact-bar-label">Tiempo en investigación de importaciones y proveedores</div>
+          <div class="impact-bar-track"><div class="impact-bar-fill" data-width="70">−70%</div></div>
+        </div>
+        <div class="impact-bar-row">
+          <div class="impact-bar-label">Calidad y personalización de propuestas comerciales</div>
+          <div class="impact-bar-track"><div class="impact-bar-fill" data-width="85">+85%</div></div>
+        </div>
+        <div class="impact-bar-row">
+          <div class="impact-bar-label">Cobertura de mercado (clientes monitoreados simultáneamente)</div>
+          <div class="impact-bar-track"><div class="impact-bar-fill" data-width="90">5×</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="section-eyebrow">Casos reales</div>
+    <h2 class="section-title">La metodología ya está<br/><em>cambiando empresas</em> en Ecuador.</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-text">Desde que implementamos IA agéntica, estamos transformando los procesos internos de la compañía. Pensamos en una expansión internacional y sabemos que tenemos el servicio al cliente más personalizado en el sector de motocicletas del Ecuador. Tener una estrategia agéntica cambió las reglas del juego.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RV</div>
+          <div>
+            <div class="testimonial-author-name">Rigo Vintimilla</div>
+            <div class="testimonial-author-role">CEO · Factory Bike Ecuador</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote-mark">"</div>
+        <div class="testimonial-text">Desde que implementamos IA agéntica, hemos desarrollado estrategias que harán ahorrar a la compañía miles de dólares al año. Temas de gastos y operaciones que antes tomaban mucho tiempo y recursos, ahora los hacemos en minutos.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">ES</div>
+          <div>
+            <div class="testimonial-author-name">Elisa Salgado</div>
+            <div class="testimonial-author-role">CEO · Club Los Chillos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="border-top: 1px solid var(--line);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Preguntas frecuentes</div>
+    <h2 class="section-title">Lo que todo profesional<br/>de maquinaria pregunta <em>antes de aplicar.</em></h2>
+    <div style="max-width: 860px; margin-top: 48px;">
+      <div class="faq-item">
+        <div class="faq-question">¿Necesito saber programar o de tecnología? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Cero. Si sabes usar WhatsApp y Google, tienes todo lo que necesitas. El programa está diseñado específicamente para profesionales de ventas con perfil comercial, no técnico.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Las sesiones son grabadas? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Sí. Cada sesión queda grabada para que puedas revisarla cuando necesites. Además, todos los sistemas y flujos que construyamos quedan documentados en tu propio repositorio.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Cuánto tiempo debo dedicar por semana fuera de las sesiones? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Entre 2 y 4 horas semanales de práctica aplicada. Pero no es "tarea": es usar los sistemas que construimos en sesión con tus clientes y licitaciones reales. El tiempo de práctica es tiempo de trabajo real.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Qué pasa con los sistemas que construimos al final del programa? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Son tuyos. 100%. El Jarvis Industrial, las automatizaciones, los agentes, los prompts — todo queda documentado y en tus manos. No dependes de Vibramente para mantenerlo funcionando. Felipe te deja con un mes de soporte para asegurarse de que todo esté rodando.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">¿Aplica esto específicamente al mercado de maquinaria de Ecuador? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Totalmente. Vamos a trabajar con el SERCOP, proveedores de maquinaria de construcción reales, el mercado de repuestos local e internacional, y el contexto de ventas B2B en sector público y privado de Ecuador. No hay casos genéricos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="aplicar">
+  <div class="final-inner">
+    <h2>14 años de experiencia.<br/>Ahora con <em>IA que amplifica</em><br/>cada decisión que tomas.</h2>
+    <p>El mercado de maquinaria de construcción en Ecuador es competitivo. Los que lleven IA a sus procesos de ventas primero, ganarán. Este programa te pone en ese grupo.</p>
+    <a href="https://wa.me/593999793094?text=Hola%20Felipe%2C%20quiero%20iniciar%20mi%20programa%20One%20to%20One%20de%20Vibramente%20para%20maquinaria%20industrial" class="btn btn-primary" target="_blank" style="font-size:18px;padding:20px 40px;">
+      Iniciar el programa One to One <span class="btn-arrow">→</span>
+    </a>
+    <div class="final-meta">
+      <span><strong>4</strong> Semanas</span>
+      <span><strong>16</strong> Horas vivo</span>
+      <span><strong>1:1</strong> Exclusivo</span>
+      <span><strong>$1,200</strong> USD</span>
+      <span><strong>1 mes</strong> Soporte incluido</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h6>Vibramente</h6>
+      <p>School-Lab de Inteligencia Agéntica. Formamos operadores de IA que construyen sistemas reales — no usuarios de herramientas.</p>
+    </div>
+    <div class="footer-col">
+      <h6>Programa</h6>
+      <a href="#programa">Manifiesto</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#jarvis">Jarvis Industrial</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h6>Contacto</h6>
+      <a href="https://wa.me/593999793094" target="_blank">WhatsApp directo</a>
+      <a href="#felipe">Felipe Salgado</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Vibramente · Programa One to One · José Izquierdo</span>
+    <span>Diseñado y liderado por Felipe Salgado Ramos</span>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Impact bars animation
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const fill = e.target.querySelector('.impact-bar-fill');
+      if (fill) { fill.style.width = fill.dataset.width + '%'; }
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.impact-bar-track').forEach(el => barObserver.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
